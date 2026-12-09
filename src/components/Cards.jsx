@@ -1,112 +1,103 @@
+import {useState, useEffect} from 'react';
+import {getAllCards, archieveCard, updateCard} from '../api/cards';
+import {FaEdit} from 'react-icons/fa';
+import {FaBoxArchive} from 'react-icons/fa6';
+import {Popover, Input, Button} from 'antd';
 
-import { useState, useEffect } from 'react'
-import { getAllCards, archieveCard, updateCard } from '../api/Cards'
-import { FaEdit } from 'react-icons/fa'
-import {FaBoxArchive} from 'react-icons/fa6'
-import { Popover, Input, Button } from 'antd'
-import CardDetails from './CardDetails'
+import CardDetails from './CardDetails';
 
-const Cards = ({ listId, cardsCount }) => {
+const Cards = ({listId, cardsCount}) => {
+  const [cardDetails, setCardDetails] = useState([]);
+  const [hoverState, setHoverState] = useState(null);
+  const [editCard, setEditCard] = useState(null);
+  const [editedCardName, setEditedCardName] = useState('');
+  const [completedCards, setCompletedCards] = useState([]);
+  const [selectedCard, setSelectedCard] = useState(null);
 
-  const [cardDetails, setCardDetails] = useState([])
-  const [hoverState, setHoverState] = useState(null)
-  const [editCard, setEditCard] = useState(null)
-  const [editedCardName, setEditedCardName] = useState('')
-  const [completedCards, setCompletedCards] = useState([])
-  const [selectedCard, setSelectedCard] = useState(null)
-
-  const fetchCards = async function () {
-    const data = await getAllCards(listId)
-    setCardDetails(data)
-  }
+  const fetchCards = async function() {
+    const data = await getAllCards(listId);
+    setCardDetails(data);
+  };
 
   useEffect(() => {
-    fetchCards()
-  }, [listId, cardsCount])
+    fetchCards();
+  }, [listId, cardsCount]);
 
   const handleEdit = (card) => {
-    setEditCard(card.id)
-    setEditedCardName(card.name)
-  }
+    setEditCard(card.id);
+    setEditedCardName(card.name);
+  };
 
   const handleSave = async (cardId) => {
-    await updateCard(cardId, editedCardName)
-    await fetchCards()
-    setEditCard(null)
-  }
+    await updateCard(cardId, editedCardName);
+    await fetchCards();
+    setEditCard(null);
+  };
 
   const handleArchive = async (cardId) => {
-    await archieveCard(cardId)
-    await fetchCards()
-    setEditCard(null)
-  }
+    await archieveCard(cardId);
+    await fetchCards();
+    setEditCard(null);
+  };
 
   const handleComplete = (cardId) => {
     if (completedCards.includes(cardId)) {
-      let newArray = [...completedCards]
-      let index = newArray.indexOf(cardId)
-      newArray.splice(index, 1)
-      setCompletedCards(newArray)
+      const newArray = [...completedCards];
+      const index = newArray.indexOf(cardId);
+
+      newArray.splice(index, 1);
+      setCompletedCards(newArray);
     } else {
-      setCompletedCards([...completedCards, cardId])
+      setCompletedCards([...completedCards, cardId]);
     }
-  }
+  };
 
   return (
     <>
       {cardDetails.map((card) => (
-
         <div key={card.id}>
-
           <div
-            className="w-full p-3 border border-gray-300 rounded-lg cursor-pointer"
+            className="w-full p-3 border border-gray-300
+            rounded-lg cursor-pointer"
             onMouseEnter={() => setHoverState(card.id)}
             onMouseLeave={() => setHoverState(null)}
             onClick={() => setSelectedCard(card)}
           >
-
             {hoverState === card.id || editCard === card.id ? (
-
               <div className="flex justify-between items-center">
-
                 <div className="flex items-center gap-2">
-
                   <Input
                     type="checkbox"
                     name="complete"
                     checked={completedCards.includes(card.id)}
                     onChange={(e) => {
-                      e.stopPropagation()
-                      handleComplete(card.id)
+                      e.stopPropagation();
+                      handleComplete(card.id);
                     }}
                     onClick={(e) => e.stopPropagation()}
                   />
 
                   <span>{card.name}</span>
-
                 </div>
 
                 {completedCards.includes(card.id) ? (
-
                   <Button
                     onClick={(e) => {
-                      e.stopPropagation()
-                      handleArchive(card.id)
+                      e.stopPropagation();
+                      handleArchive(card.id);
                     }}
                   >
                     <FaBoxArchive className="h-5 w-5" />
                   </Button>
-
                 ) : (
-
                   <Popover
                     trigger="click"
                     open={editCard === card.id}
                     onOpenChange={(open) => {
                       if (open) {
-                        handleEdit(card)
+                        handleEdit(card);
                       } else {
-                        setEditCard(null)
+                        setEditCard(null);
                       }
                     }}
                     content={
@@ -114,15 +105,15 @@ const Cards = ({ listId, cardsCount }) => {
                         className="flex flex-col gap-3 w-56"
                         onClick={(e) => e.stopPropagation()}
                       >
-
                         <Input
                           value={editedCardName}
-                          onChange={(e) => setEditedCardName(e.target.value)}
+                          onChange={(e) =>
+                            setEditedCardName(e.target.value)
+                          }
                           placeholder="Enter card name"
                         />
 
                         <div className="flex justify-between items-center">
-
                           <Button
                             type="primary"
                             onClick={() => handleSave(card.id)}
@@ -133,33 +124,23 @@ const Cards = ({ listId, cardsCount }) => {
                           <Button onClick={() => handleArchive(card.id)}>
                             Archive
                           </Button>
-
                         </div>
-
                       </div>
                     }
                   >
-
                     <FaEdit
                       className="w-5 h-5 cursor-pointer"
                       onClick={(e) => {
-                        e.stopPropagation()
-                        handleEdit(card)
+                        e.stopPropagation();
+                        handleEdit(card);
                       }}
                     />
-
                   </Popover>
-
                 )}
-
               </div>
-
             ) : (
-
               <span>{card.name}</span>
-
             )}
-
           </div>
 
           {selectedCard?.id === card.id && (
@@ -168,13 +149,10 @@ const Cards = ({ listId, cardsCount }) => {
               onClose={() => setSelectedCard(null)}
             />
           )}
-
         </div>
-
       ))}
-
     </>
-  )
-}
+  );
+};
 
-export default Cards
+export default Cards;

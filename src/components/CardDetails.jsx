@@ -1,126 +1,101 @@
-import React, { useState, useEffect } from 'react'
-import { Modal } from 'antd'
+import {useState, useEffect} from 'react';
+import {Modal} from 'antd';
 
-
-import CardActions from './CardActions'
-import ChecklistSection from './ChecklistSection'
-
-import Description from './Description'
+import CardActions from './CardActions';
+import ChecklistSection from './ChecklistSection';
+import Description from './Description';
 
 import {
   createChecklist,
   getAllChecklists,
-  deleteChecklist
-} from '../api/CheckLists'
+  deleteChecklist,
+} from '../api/checkLists';
 
 import {
   createCheckitem,
   getCheckItems,
   deleteCheckItem,
-  updateCheckItem
-} from '../api/CheckItems'
+  updateCheckItem,
+} from '../api/checkItems';
 
-const CardDetails = ({ card, onClose }) => {
-
-  const [checklists, setChecklists] = useState([])
-  const [checkItems, setCheckItems] = useState({})
-  const [showChecklist, setShowChecklist] = useState([])
+const CardDetails = ({card, onClose}) => {
+  const [checklists, setChecklists] = useState([]);
+  const [checkItems, setCheckItems] = useState({});
+  const [showChecklist, setShowChecklist] = useState([]);
 
   // Fetch all checklists
-
   const getchecklists = async () => {
-    const data = await getAllChecklists(card.id)
-    setChecklists(data)
-  }
+    const data = await getAllChecklists(card.id);
+    setChecklists(data);
+  };
 
   useEffect(() => {
-    getchecklists()
-  }, [card.id])
+    getchecklists();
+  }, [card.id]);
 
   // Fetch items belonging to a particular checklist
-
   const fetchCheckItems = async (checklistId) => {
-    const data = await getCheckItems(checklistId)
+    const data = await getCheckItems(checklistId);
 
     setCheckItems((prev) => ({
       ...prev,
-      [checklistId]: data
-    }))
-  }
+      [checklistId]: data,
+    }));
+  };
 
   // Create checklist
-
   const handleAddChecklist = async (checkListTitle) => {
-    await createChecklist(card.id, checkListTitle)
-    await getchecklists()
-  }
+    await createChecklist(card.id, checkListTitle);
+    await getchecklists();
+  };
 
   // Delete checklist
-
   const handleDeleteChecklist = async (checklistId) => {
-    await deleteChecklist(checklistId)
-
-    await getchecklists()
+    await deleteChecklist(checklistId);
+    await getchecklists();
 
     setShowChecklist((prev) =>
-      prev.filter((id) => id !== checklistId)
-    )
+      prev.filter((id) => id !== checklistId),
+    );
 
     setCheckItems((prev) => {
-      const updated = { ...prev }
-      delete updated[checklistId]
-      return updated
-    })
-  }
+      const updated = {...prev};
+      delete updated[checklistId];
+      return updated;
+    });
+  };
 
   const toggleChecklist = async (checklistId) => {
-
     if (showChecklist.includes(checklistId)) {
-
       setShowChecklist((prev) =>
-        prev.filter((id) => id !== checklistId)
-      )
-
+        prev.filter((id) => id !== checklistId),
+      );
     } else {
+      setShowChecklist((prev) => [...prev, checklistId]);
 
-      setShowChecklist((prev) => [...prev, checklistId])
-
-      await fetchCheckItems(checklistId)
-
+      await fetchCheckItems(checklistId);
     }
-  }
+  };
 
   // Create checklist item
-
   const handleAddItem = async (checklistId, itemTitle) => {
+    if (!itemTitle.trim()) return;
 
-    if (!itemTitle.trim()) return
-
-    await createCheckitem(checklistId, itemTitle)
-
-    await fetchCheckItems(checklistId)
-
-  }
+    await createCheckitem(checklistId, itemTitle);
+    await fetchCheckItems(checklistId);
+  };
 
   // Update checklist item status
-
   const handleUpdateItem = async (checklistId, itemId, state) => {
-
-    await updateCheckItem(card.id, itemId, state)
-
-    await fetchCheckItems(checklistId)
-
-  }
+    await updateCheckItem(card.id, itemId, state);
+    await fetchCheckItems(checklistId);
+  };
 
   // Delete checklist item
-
   const handleDeleteItem = async (checklistId, itemId) => {
-
-    await deleteCheckItem(checklistId, itemId)
-
-    await fetchCheckItems(checklistId)
-
-  }
+    await deleteCheckItem(checklistId, itemId);
+    await fetchCheckItems(checklistId);
+  };
 
   return (
     <Modal
@@ -130,11 +105,7 @@ const CardDetails = ({ card, onClose }) => {
       footer={null}
       width={800}
     >
-
       <div>
-
-       
-
         <CardActions
           onAddChecklist={handleAddChecklist}
         />
@@ -151,11 +122,9 @@ const CardDetails = ({ card, onClose }) => {
           onUpdateItem={handleUpdateItem}
           onDeleteItem={handleDeleteItem}
         />
-
       </div>
-
     </Modal>
-  )
-}
+  );
+};
 
-export default CardDetails
+export default CardDetails;

@@ -4,14 +4,13 @@ import {
   TagOutlined,
   ClockCircleOutlined,
   UserAddOutlined,
-} from '@ant-design/icons'
+} from '@ant-design/icons';
 
-import AddChecklist from './Addchecklist'
+import AddChecklist from './Addchecklist';
 
-const CardActions = ({ onAddChecklist }) => {
+const CardActions = ({onAddChecklist}) => {
   return (
     <div className="flex gap-3 mt-5 pl-8 flex-wrap">
-
       <Button>
         <PlusOutlined />
         <span className="ml-1.5">Add</span>
@@ -33,9 +32,8 @@ const CardActions = ({ onAddChecklist }) => {
         <UserAddOutlined />
         <span className="ml-1.5">Members</span>
       </Button>
-
     </div>
-  )
-}
+  );
+};
 
-export default CardActions
+export default CardActions;

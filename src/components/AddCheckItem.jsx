@@ -1,34 +1,33 @@
-import { useState } from 'react'
+import {useState} from 'react';
 import {Button, Input} from 'antd';
 
-const AddCheckItem = ({ onAdd, onCancel }) => {
-
-  const [itemTitle, setItemTitle] = useState('')
+const AddCheckItem = ({onAdd, onCancel}) => {
+  const [itemTitle, setItemTitle] = useState('');
 
   const handleSubmit = async () => {
-    if (!itemTitle.trim()) return
+    if (!itemTitle.trim()) return;
 
-    await onAdd(itemTitle)
+    await onAdd(itemTitle);
 
-    setItemTitle('')
-  }
+    setItemTitle('');
+  };
 
   return (
     <div className="mt-3">
-
       <Input
         type="text"
         placeholder="Add an item"
         value={itemTitle}
         onChange={(e) => setItemTitle(e.target.value)}
-        className="w-full border-2 border-blue-500 rounded-md px-3 py-2 outline-none"
+        className="w-full border-2
+         border-blue-500 rounded-md px-3 py-2 outline-none"
       />
 
       <div className="flex gap-2 mt-3">
-
         <Button
           onClick={handleSubmit}
-          className="bg-blue-600 hover:bg-blue-700 text-white rounded px-4 py-1.5"
+          className="bg-blue-600
+           hover:bg-blue-700 text-white rounded px-4 py-1.5"
         >
           Add
         </Button>
@@ -39,11 +38,9 @@ const AddCheckItem = ({ onAdd, onCancel }) => {
         >
           Cancel
         </Button>
-
       </div>
-
     </div>
-  )
-}
+  );
+};
 
-export default AddCheckItem
+export default AddCheckItem;
