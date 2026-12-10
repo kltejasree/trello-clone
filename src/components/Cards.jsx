@@ -80,7 +80,7 @@ const Cards = ({listId, cardsCount}) => {
                   <span>{card.name}</span>
                 </div>
 
-                {completedCards.includes(card.id) ? (
+                {completedCards.includes(card.id) && (
                   <Button
                     onClick={(e) => {
                       e.stopPropagation();
@@ -89,7 +89,8 @@ const Cards = ({listId, cardsCount}) => {
                   >
                     <FaBoxArchive className="h-5 w-5" />
                   </Button>
-                ) : (
+                )}
+                {!completedCards.includes(card.id) && (
                   <Popover
                     trigger="click"
                     open={editCard === card.id}
